@@ -219,11 +219,14 @@ ScreenManager::on_window_resize()
     screen->on_window_resize();
 }
 
+static constexpr float FPS_TOP_OFFSET = 50.0f;
+static constexpr float FPS_ROW_HEIGHT = 15.0f;
+
 void
 ScreenManager::draw_fps(DrawingContext& context, FPS_Stats& fps_statistics)
 {
   // The fonts are not monospace, so the numbers need to be drawn separately
-  Vector pos(context.get_width() - BORDER_X, BORDER_Y + 50);
+  Vector pos(context.get_width() - BORDER_X, BORDER_Y + FPS_TOP_OFFSET);
   context.color().draw_text(Resources::small_font, "FPS  min / avg / max",
     pos, ALIGN_RIGHT, LAYER_HUD);
   static const float w2 = Resources::small_font->get_text_width("999.9 /");
@@ -238,7 +241,7 @@ ScreenManager::draw_fps(DrawingContext& context, FPS_Stats& fps_statistics)
     static_cast<double>(fps_statistics.get_fps()));
   snprintf(str3, str_length, "%3.1f",
     static_cast<double>(fps_statistics.get_fps_max()));
-  pos.y += 15;
+  pos.y += FPS_ROW_HEIGHT;
   context.color().draw_text(Resources::small_font, str3,
     pos, ALIGN_RIGHT, LAYER_HUD);
   pos.x -= w3;
@@ -256,7 +259,8 @@ ScreenManager::draw_player_pos(DrawingContext& context)
   {
     Sector& sector = session->get_current_sector();
 
-    float height = 0;
+    // Leave room for both the FPS heading and its values when visible.
+    float y = BORDER_Y + (g_config->show_fps ? FPS_TOP_OFFSET + 2 * FPS_ROW_HEIGHT : 60.0f);
     for (const auto* p : sector.get_players())
     {
       auto pos = p->get_pos();
@@ -264,10 +268,10 @@ ScreenManager::draw_player_pos(DrawingContext& context)
 
       context.color().draw_text(
         Resources::small_font, pos_text,
-        Vector(context.get_width() - Resources::small_font->get_text_width("99999x99999") - BORDER_X,
-              BORDER_Y + 60 + height), ALIGN_LEFT, LAYER_HUD);
+        Vector(context.get_width() - Resources::small_font->get_text_width("99999x99999") - BORDER_X, y),
+        ALIGN_LEFT, LAYER_HUD);
 
-      height += 30;
+      y += 30;
     }
   }
 }
