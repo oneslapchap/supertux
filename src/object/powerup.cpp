@@ -315,11 +315,11 @@ PowerUp::update(float dt_sec)
       break;
 
     case TUXDOLL:
-      if (!no_physics)
-        break;
-
-      set_pos(m_start_position + Vector(0, std::sin(g_game_time) * 16.f));
-
+      if (no_physics)
+      {
+        const float offset = std::sin(g_game_time) * 16.f;
+        set_pos(m_start_position + Vector(0, (m_flip & VERTICAL_FLIP) ? -offset : offset));
+      }
       break;
 
     default:
@@ -363,5 +363,11 @@ PowerUp::on_flip(float height)
 {
   MovingSprite::on_flip(height);
   if (no_physics)
+  {
+    // Floating dolls recalculate their position from this point every frame.
+    if (m_type == TUXDOLL)
+      m_start_position.y = height - m_start_position.y - get_bbox().get_height();
+
     FlipLevelTransformer::transform_flip(m_flip);
+  }
 }
