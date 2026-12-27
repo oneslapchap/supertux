@@ -1,0 +1,33 @@
+(supertux-level
+  (version 3)
+  (name "Flip Potion and Tux Doll")
+  (license "CC-BY-SA 4.0 International")
+  (sector
+    (name "main")
+    (camera (mode "normal"))
+    (background
+      (image "/images/background/antarctic/snow_panorama.png")
+      (image-top "/images/background/misc/transparent_up.png")
+      (alignment "bottom")
+      (speed 0)
+      (z-pos -250)
+    )
+    (gradient
+      (top_color 0.26 0.51 0.95)
+      (bottom_color 0.95 0.98 1)
+      (z-pos -290)
+    )
+    (spawnpoint (name "main") (x 64) (y 448))
+    (powerup (version 2) (type "flip") (disable-physics #t) (x 128) (y 448))
+    (coin (x 320) (y 96))
+    (powerup (version 2) (type "oneup") (disable-physics #t) (x 384) (y 96))
+    (coin (x 448) (y 96))
+    (powerup (version 2) (type "flip") (disable-physics #t) (x 672) (y 32))
+    (tilemap
+      (solid #t)
+      (width 25)
+      (height 19)
+      (tiles -25 11 -350 0 -25 14 -75 11)
+    )
+  )
+)
